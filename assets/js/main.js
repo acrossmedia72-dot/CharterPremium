@@ -156,7 +156,7 @@
     scrollTrigger: {
       trigger: '#scene', start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 2.6),
       pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: (self) => setActive(self.progress > .62 ? 'properties' : 'home'),
+      onUpdate: (self) => { if (self.isActive) setActive(self.progress > .62 ? 'properties' : 'home'); },
     },
   });
   stl
@@ -193,7 +193,7 @@
     else if (k === 'properties') lenis.scrollTo(st.end - 4, { duration: 2.6 });
     else lenis.scrollTo('#' + k, { duration: 2, offset: k === 'contact' ? -120 : 0 });
   }
-  $$('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goto(a.dataset.goto); }));
+  $$('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { if (a.hasAttribute('data-page')) return; e.preventDefault(); goto(a.dataset.goto); }));
   $('#play').addEventListener('click', () => goto('properties'));
 
   ScrollTrigger.create({ trigger: '#about', start: 'top bottom', onToggle: (s) => document.body.classList.toggle('past-scene', s.isActive || s.progress > 0) });
@@ -226,7 +226,12 @@
     window.__intro = true;
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
-      onComplete: () => { document.body.classList.remove('is-loading'); lenis.start(); ScrollTrigger.refresh(); },
+      onComplete: () => {
+        document.body.classList.remove('is-loading'); lenis.start(); ScrollTrigger.refresh();
+        // arriving from another page with #about / #contact / #properties
+        const h = location.hash.slice(1);
+        if (['about', 'contact', 'properties'].includes(h)) setTimeout(() => goto(h), 150);
+      },
     });
     lenis.stop();
     const letters = $$('#cityWord span');

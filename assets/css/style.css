@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 /* ---------------- NAV ---------------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px);opacity:0;transform:translateY(-14px)}
 .brand{display:flex;align-items:center;gap:11px;font-family:"Cinzel",serif;font-size:14px;letter-spacing:.2em;font-weight:600}
-.brand img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(230,203,142,.6)}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0b0a08;box-shadow:0 0 0 1.5px #c5a059,0 0 0 3.5px rgba(5,5,5,.55),0 0 0 4.5px rgba(230,203,142,.35),0 4px 18px rgba(0,0,0,.45)}
 .brand b{font-weight:500;opacity:.85}
 .pills{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(10,10,10,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2)}
 .pill{font-size:12px;padding:7px 16px;border-radius:999px;border:1px solid transparent;transition:background .35s,color .35s,border-color .35s;white-space:nowrap}
@@ -118,6 +118,8 @@ img{display:block;max-width:100%}
 .alliance span{font-family:"Cinzel",serif;font-weight:600;font-size:clamp(13px,1.35vw,19px);letter-spacing:.34em;text-transform:uppercase;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.34em}
 .outro-title{font-family:"Syncopate",sans-serif;font-weight:400;font-size:clamp(20px,3vw,42px);line-height:1.25;letter-spacing:.04em;margin-top:22px}
 .outro-text{font-weight:300;font-size:clamp(13px,1.1vw,16px);line-height:1.8;color:#bdb9b0;max-width:620px;margin:22px auto 0}
+.view-all{margin-top:44px}
+.view-all svg{color:inherit!important}
 .stats{display:flex;justify-content:center;gap:clamp(24px,6vw,90px);margin-top:46px;flex-wrap:wrap}
 .stats div{display:flex;flex-wrap:wrap;justify-content:center;max-width:170px}
 .stats b{font-family:"Syncopate",sans-serif;font-weight:400;font-size:clamp(28px,3vw,44px);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -141,7 +143,8 @@ img{display:block;max-width:100%}
 /* ---------------- RESPONSIVE ---------------- */
 @media (max-width:900px){
   .pills,.lang,.side-right{display:none}
-  .brand{font-size:12px}
+  .brand{font-size:12px;gap:10px}
+  .brand img{width:34px;height:34px}
   .side{top:auto;bottom:clamp(150px,27vh,240px)}
   .headline{top:33%}
   .city-word{font-size:15vw}
