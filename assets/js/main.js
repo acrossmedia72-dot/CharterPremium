@@ -1,6 +1,7 @@
 /* Charter Premium — interactions & cinematic scroll */
 (function () {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,6 +132,7 @@
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  lenis.stop();
   window.scrollTo(0, 0);
 
   /* ---------- scroll timeline ---------- */
@@ -148,9 +150,9 @@
     },
   });
   stl
-    .to(headline, { yPercent: -35, opacity: 0, filter: 'blur(6px)', duration: .14, ease: 'power1.in' }, 0)
-    .to(sides[0], { x: -40, opacity: 0, duration: .1 }, 0)
-    .to(sides[1], { x: 40, opacity: 0, duration: .1 }, 0)
+    .fromTo(headline, { yPercent: 0, opacity: 1, filter: 'blur(0px)' }, { yPercent: -35, opacity: 0, filter: 'blur(6px)', duration: .14, ease: 'power1.in', immediateRender: false }, 0)
+    .fromTo(sides[0], { x: 0, opacity: 1 }, { x: -40, opacity: 0, duration: .1, immediateRender: false }, 0)
+    .fromTo(sides[1], { x: 0, opacity: 1 }, { x: 40, opacity: 0, duration: .1, immediateRender: false }, 0)
     .to('.mullion', { opacity: 1, duration: .06 }, .08)
     .to(zoom, { p: 1, duration: .46, ease: 'power2.inOut', onUpdate: () => applyZoom(zoom.p) }, .1)
     .to(frame, { borderColor: '#a8833f', duration: .1 }, .44)
@@ -217,28 +219,35 @@
     });
     lenis.stop();
     const letters = $$('#cityWord span');
-    gsap.set(letters, { yPercent: 115 });
+    gsap.set(letters, { y: 0, yPercent: 115 });
     gsap.set('#script', { opacity: 0, y: 24 });
-    gsap.set(sides, { opacity: 0 });
+    gsap.set('.side > *', { opacity: 0 });
     gsap.set('#lyWater, .water-shine', { opacity: 0 });
     gsap.set('#lyCity, #lyTower', { filter: 'brightness(.55) saturate(.75)' });
 
-    tl.fromTo('#lyTower', { yPercent: 90 }, { yPercent: 0, duration: 1.9, ease: 'power3.inOut' }, .2)
-      .fromTo('#lyCity', { yPercent: 45 }, { yPercent: 0, duration: 1.5, ease: 'power3.out' }, .9)
+    tl.fromTo('#lyTower', { y: 0, yPercent: 90 }, { yPercent: 0, duration: 1.9, ease: 'power3.inOut' }, .2)
+      .fromTo('#lyCity', { y: 0, yPercent: 75 }, { yPercent: 0, duration: 1.6, ease: 'power3.out' }, .75)
       .to('#lyWater', { opacity: 1, duration: 1.4, ease: 'power1.out' }, 1.3)
       .to('#lyCity, #lyTower', { filter: 'brightness(1) saturate(1)', duration: 1.2, ease: 'power1.out' }, 1.6)
       .to('.water-shine', { opacity: 1, duration: 1 }, 2.2)
       .to('#nav', { opacity: 1, y: 0, duration: .9 }, 1.5)
       .to(letters, { yPercent: 0, duration: 1.1, stagger: .07, ease: 'expo.out' }, 1.75)
       .to('#script', { opacity: 1, y: 0, duration: 1.1 }, 2.15)
-      .fromTo(sides[0], { x: -30 }, { x: 0, opacity: 1, duration: .9 }, 2.4)
-      .fromTo(sides[1], { x: 30 }, { x: 0, opacity: 1, duration: .9 }, 2.5)
+      .fromTo('#sideLeft > *', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: .9, stagger: .08 }, 2.4)
+      .fromTo('#sideRight > *', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: .9, stagger: .05 }, 2.5)
       .to('.wa-float', { opacity: 1, duration: .6 }, 2.7);
     if (reduce) tl.progress(1);
   }
 
-  window.addEventListener('resize', () => { layout(); });
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW && L.mobile) return; // URL bar show/hide on phones
+    lastW = window.innerWidth; layout();
+  });
   ScrollTrigger.addEventListener('refreshInit', layout);
   document.fonts.ready.then(() => { layout(); ScrollTrigger.refresh(); });
-  intro();
+  const imgsReady = Promise.all(Array.from(document.querySelectorAll('.plate .ly')).map((img) =>
+    img.complete && img.naturalWidth ? (img.decode ? img.decode().catch(() => {}) : null)
+      : new Promise((res) => { img.addEventListener('load', () => (img.decode ? img.decode().catch(() => {}).then(res) : res()), { once: true }); img.addEventListener('error', res, { once: true }); })));
+  Promise.race([imgsReady, new Promise((r) => setTimeout(r, 6000))]).then(() => requestAnimationFrame(intro));
 })();

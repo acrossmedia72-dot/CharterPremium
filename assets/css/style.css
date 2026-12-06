@@ -154,3 +154,10 @@ img{display:block;max-width:100%}
 }
 .nav{transition:background .5s,backdrop-filter .5s}
 body.past-scene .nav{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(197,160,89,.12)}
+
+/* initial intro state (set before JS runs, so nothing flashes) */
+.js .side > *,.js #script,.js #lyWater,.js .water-shine{opacity:0}
+.js .city-word span{transform:translateY(115%)}
+.js #lyTower{transform:translateY(90%)}
+.js #lyCity{transform:translateY(75%)}
+.js #lyCity,.js #lyTower{filter:brightness(.55) saturate(.75)}
