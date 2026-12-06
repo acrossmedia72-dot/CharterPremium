@@ -213,6 +213,7 @@
 
   /* ---------- intro ---------- */
   function intro() {
+    window.__intro = true;
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
       onComplete: () => { document.body.classList.remove('is-loading'); lenis.start(); ScrollTrigger.refresh(); },

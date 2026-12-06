@@ -161,3 +161,6 @@ body.past-scene .nav{background:rgba(5,5,5,.72);backdrop-filter:blur(14px);-webk
 .js #lyTower{transform:translateY(90%)}
 .js #lyCity{transform:translateY(75%)}
 .js #lyCity,.js #lyTower{filter:brightness(.55) saturate(.75)}
+/* safety net: if the intro never starts, show the page anyway */
+.no-intro .nav,.no-intro .wa-float{opacity:1!important;transform:none!important}
+.no-intro body{overflow:auto}
