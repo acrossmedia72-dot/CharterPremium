@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Charter Premium | Invest in Mumbai</title>
   <meta name="description" content="Charter Premium is a Mumbai-focused luxury real estate advisory and channel partner. Curated premium residences across Mumbai's finest addresses." />
-  <meta name="theme-color" content="#061a45" />
+  <meta name="theme-color" content="#050505" />
   <link rel="canonical" href="https://charterpremium.in/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Charter Premium | Invest in Mumbai" />
@@ -14,6 +14,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/jpeg" href="/assets/img/emblem.jpg" />
   <link rel="apple-touch-icon" href="/assets/img/emblem.jpg" />
+  <link rel="preload" href="/assets/img/hero/sky.webp" as="image" />
+  <link rel="preload" href="/assets/img/hero/tower.webp" as="image" />
+  <link rel="preload" href="/assets/img/hero/city.webp" as="image" />
   <link rel="preload" href="/assets/fonts/syncopate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,8 +30,8 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#top" class="brand" data-goto="0" aria-label="Charter Premium home">
-      <img src="/assets/img/emblem.jpg" alt="" width="28" height="28" />
-      <span>CHARTER<b>PREMIUM</b></span>
+      <img src="/assets/img/emblem.jpg" alt="" width="30" height="30" />
+      <span>CHARTER <b>PREMIUM</b></span>
     </a>
     <nav class="pills" aria-label="Primary">
       <a href="#top" class="pill is-active" data-goto="0">Home</a>
@@ -38,7 +41,7 @@
     </nav>
     <div class="nav-right">
       <span class="lang"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Eng</span>
-      <a class="btn-white" href="https://wa.me/919136132563?text=Hi%20Charter%20Premium%2C%20I%27d%20like%20to%20enquire%20about%20a%20property%20in%20Mumbai." target="_blank" rel="noopener">Enquire</a>
+      <a class="btn-gold" href="https://wa.me/919136132563?text=Hi%20Charter%20Premium%2C%20I%27d%20like%20to%20enquire%20about%20a%20property%20in%20Mumbai." target="_blank" rel="noopener">Enquire</a>
     </div>
   </header>
 
@@ -47,7 +50,7 @@
     <section class="scene" id="scene" aria-label="Invest in Mumbai">
       <div class="stage" id="stage">
 
-        <!-- navy room (revealed when the view shrinks into the window) -->
+        <!-- jet-black room (revealed when the view shrinks into the window) -->
         <div class="room" aria-hidden="true">
           <div class="room-glow"></div>
           <svg class="steps" id="steps" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
@@ -56,7 +59,14 @@
         <!-- the view: sky + headline + skyline -->
         <div class="view-clip" id="viewClip">
           <div class="view" id="view">
-            <div class="sky"><div class="sun"></div><div class="stars" id="stars"></div></div>
+            <div class="sky"></div>
+            <div class="plate" aria-hidden="true">
+              <img class="ly" src="/assets/img/hero/sky.webp" alt="" />
+              <div class="stars" id="stars"></div>
+              <div class="rise"><img class="ly" id="lyCity" src="/assets/img/hero/city.webp" alt="" /></div>
+              <img class="ly" id="lyWater" src="/assets/img/hero/water.webp" alt="" />
+              <div class="water-shine"></div>
+            </div>
 
             <div class="headline" id="headline">
               <span class="script spacer" aria-hidden="true">Invest in</span>
@@ -65,9 +75,11 @@
               </h1>
             </div>
 
-            <div class="headline headline-front" aria-hidden="true"><span class="script" id="script">Invest in</span></div>
+            <div class="plate plate-fg" aria-hidden="true">
+              <div class="rise"><img class="ly" id="lyTower" src="/assets/img/hero/tower.webp" alt="" /></div>
+            </div>
 
-            <svg class="city" id="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+            <div class="headline headline-front" aria-hidden="true"><span class="script" id="script">Invest in</span></div>
 
             <div class="side side-left" id="sideLeft">
               <button class="play" id="play" aria-label="Explore properties">
@@ -88,38 +100,57 @@
           <span class="sill"></span>
         </div>
 
-        <!-- the man looking out -->
+        <!-- the man in a suit, looking out -->
         <svg class="man" id="man" viewBox="0 0 100 260" aria-hidden="true">
           <defs>
-            <linearGradient id="kurta" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9e6f0"/><stop offset="1" stop-color="#9aa6c8"/>
+            <linearGradient id="suit" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#16161a"/><stop offset=".5" stop-color="#26262c"/><stop offset="1" stop-color="#121215"/>
             </linearGradient>
-            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffcf9a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/>
+            <linearGradient id="trouser" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#141417"/><stop offset=".5" stop-color="#222227"/><stop offset="1" stop-color="#101012"/>
             </linearGradient>
-            <linearGradient id="pant" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#f4f2f6"/><stop offset="1" stop-color="#a9b3cf"/>
+            <linearGradient id="rimL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffc98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/>
             </linearGradient>
+            <linearGradient id="rimR" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#ffd7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd7a0" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="hair" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#2a1d16"/><stop offset="1" stop-color="#0d0907"/></radialGradient>
           </defs>
-          <ellipse cx="50" cy="254" rx="30" ry="4" fill="#000" opacity=".35"/>
-          <!-- legs -->
-          <path d="M38 158 L36 246 Q36 250 41 250 L46 250 L48 158Z" fill="url(#pant)"/>
-          <path d="M52 158 L54 250 L59 250 Q64 250 63 246 L62 158Z" fill="url(#pant)"/>
-          <path d="M33 248 Q33 253 40 253 L47 253 L47 247Z M53 247 L53 253 L60 253 Q67 253 66 248Z" fill="#2a1f1a"/>
-          <!-- arms -->
-          <path d="M24 56 Q17 60 16 80 L15 120 Q15 130 20 131 Q24 131 24 122 L26 82Z" fill="url(#kurta)"/>
-          <path d="M76 56 Q83 60 84 80 L85 120 Q85 130 80 131 Q76 131 76 122 L74 82Z" fill="url(#kurta)"/>
-          <path d="M16 126 Q15 136 20 137 Q24 136 23 127Z M84 126 Q85 136 80 137 Q76 136 77 127Z" fill="#a8734f"/>
-          <!-- kurta body -->
-          <path d="M30 48 Q50 42 70 48 Q78 51 77 60 L76 120 L80 166 Q50 172 20 166 L24 120 L23 60 Q22 51 30 48Z" fill="url(#kurta)"/>
-          <path d="M70 48 Q78 51 77 60 L76 120 L80 166 L76 166 L72 120 L73 58Z" fill="url(#rim)" opacity=".7"/>
-          <path d="M50 50 L50 165" stroke="#b8bdd4" stroke-width=".6" opacity=".6"/>
+          <ellipse cx="50" cy="255" rx="28" ry="3.6" fill="#000" opacity=".55"/>
+          <!-- trousers -->
+          <path d="M33 136 L35 247 L47.5 247 L49.2 150 L50.8 150 L52.5 247 L65 247 L67 136Z" fill="url(#trouser)"/>
+          <path d="M41 150V246M59 150V246" stroke="#34343b" stroke-width=".6" opacity=".8"/>
+          <!-- shoes -->
+          <path d="M33.5 246 Q33 252.5 40 253 L48 253 Q48.5 249 47.5 246Z" fill="#050505"/>
+          <path d="M52.5 246 Q51.5 249 52 253 L60 253 Q67 252.5 66.5 246Z" fill="#050505"/>
+          <path d="M36 251.5H46M54 251.5H64" stroke="#5a5a62" stroke-width=".6" opacity=".7"/>
+          <!-- arms / sleeves -->
+          <path d="M24 52 Q16 56 16 72 L16.5 124 Q17 128 21.5 128 Q25.5 128 25.5 124 L26.5 76Z" fill="url(#suit)"/>
+          <path d="M76 52 Q84 56 84 72 L83.5 124 Q83 128 78.5 128 Q74.5 128 74.5 124 L73.5 76Z" fill="url(#suit)"/>
+          <rect x="17" y="126" width="8" height="2.4" rx="1" fill="#f3efe6"/>
+          <rect x="75" y="126" width="8" height="2.4" rx="1" fill="#f3efe6"/>
+          <path d="M17.5 128.4 Q16.5 138 21 139 Q25 138.5 24.5 128.4Z M82.5 128.4 Q83.5 138 79 139 Q75 138.5 75.5 128.4Z" fill="#9a6948"/>
+          <!-- jacket -->
+          <path d="M31 44 Q50 40 69 44 L77 50 Q79 54 77.5 62 L72 112 L73 142 L27 142 L28 112 L22.5 62 Q21 54 23 50Z" fill="url(#suit)"/>
+          <path d="M50 116 V142" stroke="#0a0a0c" stroke-width="1.1"/>
+          <path d="M28 112 Q50 116 72 112" stroke="#2e2e35" stroke-width=".5" fill="none" opacity=".6"/>
+          <path d="M37 58 Q50 54 63 58" stroke="#2f2f36" stroke-width=".6" fill="none"/>
+          <!-- rim light -->
+          <path d="M23 50 Q21 54 22.5 62 L28 112 L27 142 L31 142 L32 112 L27 62 Q26 55 28 50Z" fill="url(#rimL)" opacity=".55"/>
+          <path d="M77 50 Q79 54 77.5 62 L72 112 L73 142 L69 142 L68 112 L73 62 Q74 55 72 50Z" fill="url(#rimR)" opacity=".6"/>
+          <path d="M16.6 70 L17 124 L19 124 L19 72Z" fill="#ffc98a" opacity=".35"/>
+          <path d="M83.4 70 L83 124 L81 124 L81 72Z" fill="#ffd7a0" opacity=".4"/>
+          <!-- collar -->
+          <path d="M39 42 Q50 38.5 61 42 L60 46.5 Q50 43.5 40 46.5Z" fill="#1c1c21"/>
+          <path d="M42 38.5 Q50 36.5 58 38.5 L58 41.5 Q50 39.5 42 41.5Z" fill="#f3efe6"/>
           <!-- neck & head -->
-          <path d="M44 34 L44 46 Q50 49 56 46 L56 34Z" fill="#9c6a48"/>
-          <ellipse cx="36.5" cy="24" rx="2.4" ry="4" fill="#9c6a48"/>
-          <ellipse cx="63.5" cy="24" rx="2.4" ry="4" fill="#9c6a48"/>
-          <path d="M37 22 Q36 6 50 5 Q64 6 63 22 Q63 33 56 37 Q50 39 44 37 Q37 33 37 22Z" fill="#17110e"/>
-          <path d="M56 8 Q63 12 63 22" stroke="#6b4a36" stroke-width="1.2" fill="none" opacity=".6"/>
+          <path d="M44.5 29 L44.5 38.8 Q50 37 55.5 38.8 L55.5 29Z" fill="#8f603f"/>
+          <ellipse cx="39.2" cy="21" rx="2" ry="3.4" fill="#8f603f"/>
+          <ellipse cx="60.8" cy="21" rx="2" ry="3.4" fill="#8f603f"/>
+          <path d="M39.5 19 Q39 5 50 4.5 Q61 5 60.5 19 Q60.5 28.5 55 31.5 Q50 33 45 31.5 Q39.5 28.5 39.5 19Z" fill="url(#hair)"/>
+          <path d="M57 8 Q61 12 60.6 19" stroke="#ffc98a" stroke-width="1" fill="none" opacity=".55"/>
+          <path d="M43 8 Q39.5 12 39.6 19" stroke="#ffc98a" stroke-width=".8" fill="none" opacity=".35"/>
         </svg>
 
         <!-- property cards -->
@@ -130,7 +161,7 @@
     <!-- ============ ABOUT + CONTACT (minimal) ============ -->
     <section class="outro" id="about">
       <div class="outro-inner">
-        <span class="script small">The Ultimate Alliance</span>
+        <div class="alliance"><i></i><span>The Ultimate Alliance</span><i></i></div>
         <h2 class="outro-title">A CONSIDERED APPROACH<br />TO MUMBAI REAL ESTATE</h2>
         <p class="outro-text">Charter Premium is a Mumbai-focused luxury real estate advisory and channel partner — curating premium residences from RERA-registered developers, with discretion at every step.</p>
         <div class="stats">
@@ -166,7 +197,6 @@
   <script src="/assets/vendor/gsap.min.js"></script>
   <script src="/assets/vendor/ScrollTrigger.min.js"></script>
   <script src="/assets/vendor/lenis.min.js"></script>
-  <script src="/assets/js/skyline.js"></script>
   <script src="/assets/js/main.js"></script>
 </body>
 </html>

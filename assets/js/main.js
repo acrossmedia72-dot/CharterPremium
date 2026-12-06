@@ -15,8 +15,6 @@
   ];
 
   /* ---------- build skyline, stars, cards ---------- */
-  const buildings = window.buildSkyline($('#city'));
-  const G = 840;
 
   const stars = $('#stars');
   for (let i = 0; i < 46; i++) {
@@ -49,17 +47,17 @@
   (function drawSteps() {
     const n = 7; let s = `
       <defs>
-        <linearGradient id="stepFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2d70"/><stop offset="1" stop-color="#05163c"/></linearGradient>
+        <linearGradient id="stepFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16130f"/><stop offset="1" stop-color="#060606"/></linearGradient>
         <linearGradient id="stepLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd3ff" stop-opacity="0"/><stop offset=".5" stop-color="#9be8ff"/><stop offset="1" stop-color="#5fd3ff" stop-opacity="0"/></linearGradient>
-        <radialGradient id="floorGlow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffb070" stop-opacity=".35"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+        <radialGradient id="floorGlow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#e8b26a" stop-opacity=".22"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
       </defs>`;
     for (let i = 0; i < n; i++) {
       const t0 = i / n, t1 = (i + 1) / n;
       const y0 = Math.pow(t0, 1.35) * 100, y1 = Math.pow(t1, 1.35) * 100;
       const w0 = 56 + t0 * 44, w1 = 56 + t1 * 44;
       s += `<path d="M${50 - w0 / 2} ${y0}L${50 + w0 / 2} ${y0}L${50 + w1 / 2} ${y1}L${50 - w1 / 2} ${y1}Z" fill="url(#stepFace)"/>`;
-      s += `<path d="M${50 - w0 / 2 + 3} ${y0}H${50 + w0 / 2 - 3}" stroke="#5fd3ff" stroke-width="7" vector-effect="non-scaling-stroke" opacity="${.22 - i * .02}"/>`;
-      s += `<path d="M${50 - w0 / 2 + 6} ${y0}H${50 + w0 / 2 - 6}" stroke="#aeeeff" stroke-width="1.4" vector-effect="non-scaling-stroke" opacity="${.95 - i * .1}"/>`;
+      s += `<path d="M${50 - w0 / 2 + 3} ${y0}H${50 + w0 / 2 - 3}" stroke="#c5a059" stroke-width="7" vector-effect="non-scaling-stroke" opacity="${.22 - i * .02}"/>`;
+      s += `<path d="M${50 - w0 / 2 + 6} ${y0}H${50 + w0 / 2 - 6}" stroke="#f3dea8" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity="${.95 - i * .1}"/>`;
     }
     s += `<path d="M22 0H78L100 100H0Z" fill="url(#floorGlow)"/>`;
     $('#steps').innerHTML = s;
@@ -155,7 +153,7 @@
     .to(sides[1], { x: 40, opacity: 0, duration: .1 }, 0)
     .to('.mullion', { opacity: 1, duration: .06 }, .08)
     .to(zoom, { p: 1, duration: .46, ease: 'power2.inOut', onUpdate: () => applyZoom(zoom.p) }, .1)
-    .to(frame, { borderColor: '#4d5f8f', duration: .1 }, .44)
+    .to(frame, { borderColor: '#a8833f', duration: .1 }, .44)
     .to('.sill', { opacity: 1, duration: .1 }, .5)
     .to('.room-glow', { opacity: 1, duration: .2 }, .42)
     .to(steps, { opacity: 1, duration: .14 }, .5)
@@ -203,12 +201,11 @@
 
   /* ---------- mouse parallax on the hero ---------- */
   if (!reduce && window.matchMedia('(pointer:fine)').matches) {
-    const qx = gsap.quickTo('#city', 'x', { duration: 1.2, ease: 'power3' });
     const qh = gsap.quickTo('#cityWord', 'x', { duration: 1.4, ease: 'power3' });
     const qs = gsap.quickTo('#script', 'x', { duration: 1.6, ease: 'power3' });
     window.addEventListener('mousemove', (e) => {
       const k = (e.clientX / window.innerWidth - .5) * (1 - zoom.p);
-      qx(k * -14); qh(k * 22); qs(k * 34);
+      qh(k * 22); qs(k * 34);
     });
   }
 
@@ -223,17 +220,14 @@
     gsap.set(letters, { yPercent: 115 });
     gsap.set('#script', { opacity: 0, y: 24 });
     gsap.set(sides, { opacity: 0 });
-    gsap.set('.win, .necklace, .shimmer', { opacity: 0 });
+    gsap.set('#lyWater, .water-shine', { opacity: 0 });
+    gsap.set('#lyCity, #lyTower', { filter: 'brightness(.55) saturate(.75)' });
 
-    const tower = buildings.find((b) => b.kind === 'tower');
-    tl.fromTo(tower.el, { y: G - tower.top + 20 }, { y: 0, duration: 1.8, ease: 'power3.inOut' }, .2);
-    buildings.filter((b) => b !== tower).forEach((b) => {
-      const d = Math.abs(b.x - 800) / 800;
-      const base = b.kind === 'far' ? .95 : b.kind === 'fore' ? 1.25 : .8;
-      tl.fromTo(b.el, { y: G - b.top + 30 }, { y: 0, duration: 1.3, ease: 'power3.out' }, base + d * .75 + Math.random() * .12);
-    });
-    tl.to('.win', { opacity: 1, duration: .8, stagger: { each: .006, from: 'random' }, ease: 'power1.out' }, 1.7)
-      .to('.necklace, .shimmer', { opacity: 1, duration: 1.2 }, 2)
+    tl.fromTo('#lyTower', { yPercent: 90 }, { yPercent: 0, duration: 1.9, ease: 'power3.inOut' }, .2)
+      .fromTo('#lyCity', { yPercent: 45 }, { yPercent: 0, duration: 1.5, ease: 'power3.out' }, .9)
+      .to('#lyWater', { opacity: 1, duration: 1.4, ease: 'power1.out' }, 1.3)
+      .to('#lyCity, #lyTower', { filter: 'brightness(1) saturate(1)', duration: 1.2, ease: 'power1.out' }, 1.6)
+      .to('.water-shine', { opacity: 1, duration: 1 }, 2.2)
       .to('#nav', { opacity: 1, y: 0, duration: .9 }, 1.5)
       .to(letters, { yPercent: 0, duration: 1.1, stagger: .07, ease: 'expo.out' }, 1.75)
       .to('#script', { opacity: 1, y: 0, duration: 1.1 }, 2.15)
