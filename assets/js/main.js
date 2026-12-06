@@ -70,6 +70,16 @@
   function layout() {
     const vw = window.innerWidth, vh = window.innerHeight, mobile = vw < 900;
     const cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
+    // wide, short screens: the plate overflows upward, so sink it a little (crop some water)
+    document.querySelectorAll('.plate').forEach((pl) => {
+      const ph = pl.offsetWidth * 941 / 1672, over = ph - vh;
+      pl.style.bottom = over > 0 ? -Math.min(over, ph * .11) + 'px' : '';
+    });
+    // keep the side texts clear of the big MUMBAI word on short / wide screens
+    const hl = document.getElementById('headline'), cwd = document.getElementById('cityWord');
+    const wordBottom = hl.offsetTop + cwd.offsetTop + cwd.offsetHeight;
+    const sideTop = mobile ? '' : Math.max(vh * .49, wordBottom + vh * .035) + 'px';
+    ['sideLeft', 'sideRight'].forEach((id) => { document.getElementById(id).style.top = sideTop; });
     let win;
     if (!mobile) {
       const w = Math.min(vw * .46, vh * 1.05), h = vh * .56;
